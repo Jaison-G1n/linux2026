@@ -1,0 +1,43 @@
+实验三 / WSL Ubuntu 22.04 / 黄嘉俊 B24160232
+$ make
+gcc -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -O2 -c show_file.c -o show_file.o
+gcc -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -O2 show_file.o -o show_file
+gcc -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -O2 -c list_files.c -o list_files.o
+gcc -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -O2 list_files.o -o list_files
+gcc -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -O2 -c change_dir.c -o change_dir.o
+gcc -std=c11 -D_GNU_SOURCE -Wall -Wextra -Wpedantic -O2 change_dir.o -o change_dir
+$ ls -1 *.o
+change_dir.o
+list_files.o
+show_file.o
+$ ./show_file sample.txt
+Hello Linux!
+实验三：标准 I/O 文件读取。
+$ ./list_files
+.
+..
+Makefile
+change_dir
+change_dir.c
+change_dir.o
+list_files
+list_files.c
+list_files.o
+sample.txt
+show_file
+show_file.c
+show_file.o
+$ ./change_dir /tmp
+Before: /tmp/hjj-lab23/lab3
+After:  /tmp
+$ pwd (父 shell)
+/tmp/hjj-lab23/lab3
+$ make clean-objects
+rm -f *.o
+$ ls *.o
+No .o files remain
+$ make
+make: Nothing to be done for 'all'.
+$ make clean
+rm -f *.o
+rm -f show_file list_files change_dir

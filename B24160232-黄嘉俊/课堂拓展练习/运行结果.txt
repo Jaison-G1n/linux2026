@@ -1,0 +1,64 @@
+课堂拓展程序 / WSL Ubuntu 22.04 / 黄嘉俊 B24160232
+$ gcc -Wall -pthread Multithread_demo.c -o /tmp/hjj-thread
+$ /tmp/hjj-thread
+thread 3 done, counter=3814071
+thread 2 done, counter=3977030
+thread 1 done, counter=3991407
+thread 0 done, counter=4000000
+final counter = 4000000 (expected 4000000)
+$ gcc -Wall pipe_demo.c -o /tmp/hjj-pipe && stdbuf -oL /tmp/hjj-pipe
+子进程收到: hello from parent
+$ gcc -Wall -pthread shm_demo.c -o /tmp/hjj-shm && stdbuf -oL /tmp/hjj-shm
+子进程读到: shared memory message
+$ gcc -Wall sigint_demo.c -o /tmp/hjj-sig
+$ stdbuf -oL /tmp/hjj-sig &; kill -INT PID; wait PID
+PID=1194，按 Ctrl+C 测试优雅退出...
+工作中... 1
+工作中... 2
+工作中... 3
+收到退出信号，清理资源后退出。
+$ gcc -Wall tcp_demo.c -o /tmp/hjj-tcp
+$ TCP server/client: 127.0.0.1:18888
+=================================
+        TCP 通信演示程序
+=================================
+请选择工作模式：
+  1. 服务器 (Server)
+  2. 客户机 (Client)
+请输入选择 [默认 1]: 请输入 IP 地址 [默认 127.0.0.1]: 请输入端口 [默认 8888]: [客户机] 已连接服务器 127.0.0.1:18888
+[客户机] 输入消息发送，输入 quit 退出
+> [客户机] 收到回显: hello linux
+> =================================
+        TCP 通信演示程序
+=================================
+请选择工作模式：
+  1. 服务器 (Server)
+  2. 客户机 (Client)
+请输入选择 [默认 1]: 请输入 IP 地址 [默认 127.0.0.1]: 请输入端口 [默认 8888]: [服务器] 监听 127.0.0.1:18888，等待客户端连接...
+[服务器] 客户端已连接: 127.0.0.1:36818
+[服务器] 收到: hello linux
+[服务器] 客户端断开连接
+
+$ gcc -Wall probe.c -o /tmp/hjj-probe $(pkg-config --cflags --libs libavformat libavcodec libavutil)
+$ ffmpeg -f lavfi -i testsrc=size=160x120:rate=10 -t 1 -c:v mpeg4 /tmp/hjj-sample.mp4
+$ /tmp/hjj-probe /tmp/hjj-sample.mp4
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/tmp/hjj-sample.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2mp41
+    encoder         : Lavf58.76.100
+  Duration: 00:00:01.00, start: 0.000000, bitrate: 102 kb/s
+  Stream #0:0(und): Video: mpeg4 (Simple Profile) (mp4v / 0x7634706D), yuv420p, 160x120 [SAR 1:1 DAR 4:3], 94 kb/s, 10 fps, 10 tbr, 10240 tbn, 10 tbc (default)
+    Metadata:
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+$ gcc -Wall player.c -o /tmp/hjj-player $(pkg-config --cflags --libs sdl2 libavformat libavcodec libavutil libswscale)
+$ SDL_VIDEODRIVER=dummy timeout 5 /tmp/hjj-player /tmp/hjj-sample.mp4
+SDL_CreateRenderer 失败: Couldn't find matching render driver
+player exit status: 255
+
+$ timeout 8 /tmp/hjj-player /tmp/hjj-sample.mp4 （WSLg 图形环境）
+播放结束
+player-status=0
+Dropped Escape call with ulEscapeCode : 0x03007703

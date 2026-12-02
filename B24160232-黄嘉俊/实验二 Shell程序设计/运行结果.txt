@@ -1,0 +1,46 @@
+实验二 / WSL Ubuntu 22.04 / 黄嘉俊 B24160232
+$ var1="welcome to use local variable"; var2="I am global varible"; export var2
+子 bash：打印 var1 和 var2
+child var1=<> var2=<I am global varible>
+parent var1=<welcome to use local variable> var2=<I am global varible>
+$ echo *
+compare.sh count_executable.sh greeting.sh minimum.sh prime.sh
+$ echo "*"
+*
+$ echo $var3
+compare.sh count_executable.sh greeting.sh minimum.sh prime.sh
+$ echo "$var3"
+*
+单引号：变量名不会展开
+$var3
+$ var4=$(ls -l); echo "$var4"
+total 20
+-rwxr-xr-x 1 user user 386 Dec  2 21:43 compare.sh
+-rwxr-xr-x 1 user user 138 Dec  2 21:43 count_executable.sh
+-rwxr-xr-x 1 user user 161 Dec  2 21:43 greeting.sh
+-rwxr-xr-x 1 user user 146 Dec  2 21:43 minimum.sh
+-rwxr-xr-x 1 user user 301 Dec  2 21:43 prime.sh
+$ var5=ls; echo "$( $var5 )"
+compare.sh
+count_executable.sh
+greeting.sh
+minimum.sh
+prime.sh
+$ ./greeting.sh
+Good evening !!
+$ printf "8\n3\n" | ./compare.sh
+8 is greater than 3
+$ printf "2\n9\n" | ./compare.sh
+2 is less than 9
+$ printf "5\n5\n" | ./compare.sh
+5 is equal to 5
+$ ./minimum.sh
+-3
+$ ./count_executable.sh
+Total of 5 files executable
+$ ./prime.sh 17
+17 is a prime!
+$ ./prime.sh 15
+15 is not a prime!
+$ ./prime.sh 1
+1 is not a prime!
